@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class WaterAnimation : MonoBehaviour
 {
-    public float scrollSpeed = 0.1f;
+    public float scrollSpeed;
     private Material waterMaterial;
     private Vector2 offset;
 
