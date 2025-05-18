@@ -5,7 +5,6 @@ using UnityEditor;
 [CustomEditor(typeof(Generator))]
 public class MapGeneratorEditor : Editor
 {
-
     public override void OnInspectorGUI()
     {
         Generator mapGen = (Generator)target;

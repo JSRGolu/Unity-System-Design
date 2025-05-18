@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "E:\\Unity-System-Design\\PCG\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{D55608B3-AC04-2997-F746-EBB81BBF43D7}|Assembly-CSharp.csproj|e:\\unity-system-design\\pcg\\assets\\scripts\\wateranimation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D55608B3-AC04-2997-F746-EBB81BBF43D7}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\wateranimation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{007E420D-73A2-A6A2-FC15-B1EFF6E435A4}|Assembly-CSharp-Editor.csproj|E:\\Unity-System-Design\\PCG\\assets\\editor\\mapgeneratoreditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{007E420D-73A2-A6A2-FC15-B1EFF6E435A4}|Assembly-CSharp-Editor.csproj|solutionrelative:assets\\editor\\mapgeneratoreditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{D55608B3-AC04-2997-F746-EBB81BBF43D7}|Assembly-CSharp.csproj|e:\\unity-system-design\\pcg\\assets\\scripts\\generator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D55608B3-AC04-2997-F746-EBB81BBF43D7}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -13,10 +21,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{D55608B3-AC04-2997-F746-EBB81BBF43D7}|Assembly-CSharp.csproj|E:\\Unity-System-Design\\PCG\\assets\\scripts\\noise.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D55608B3-AC04-2997-F746-EBB81BBF43D7}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\noise.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{007E420D-73A2-A6A2-FC15-B1EFF6E435A4}|Assembly-CSharp-Editor.csproj|E:\\Unity-System-Design\\PCG\\assets\\editor\\mapgeneratoreditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{007E420D-73A2-A6A2-FC15-B1EFF6E435A4}|Assembly-CSharp-Editor.csproj|solutionrelative:assets\\editor\\mapgeneratoreditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,30 +30,43 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
+              "Title": "WaterAnimation.cs",
+              "DocumentMoniker": "E:\\Unity-System-Design\\PCG\\Assets\\Scripts\\WaterAnimation.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\WaterAnimation.cs",
+              "ToolTip": "E:\\Unity-System-Design\\PCG\\Assets\\Scripts\\WaterAnimation.cs",
+              "RelativeToolTip": "Assets\\Scripts\\WaterAnimation.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-18T19:18:11.438Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "MapGeneratorEditor.cs",
               "DocumentMoniker": "E:\\Unity-System-Design\\PCG\\Assets\\Editor\\MapGeneratorEditor.cs",
               "RelativeDocumentMoniker": "Assets\\Editor\\MapGeneratorEditor.cs",
               "ToolTip": "E:\\Unity-System-Design\\PCG\\Assets\\Editor\\MapGeneratorEditor.cs",
               "RelativeToolTip": "Assets\\Editor\\MapGeneratorEditor.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABAAAAAlAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAYAAAABAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-18T11:37:47.493Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "MapDisplay.cs",
               "DocumentMoniker": "E:\\Unity-System-Design\\PCG\\Assets\\Scripts\\MapDisplay.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\MapDisplay.cs",
               "ToolTip": "E:\\Unity-System-Design\\PCG\\Assets\\Scripts\\MapDisplay.cs",
               "RelativeToolTip": "Assets\\Scripts\\MapDisplay.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABIAAAA+AAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAjAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-18T11:25:10.36Z",
               "EditorCaption": ""
@@ -62,20 +79,20 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Generator.cs",
               "DocumentMoniker": "E:\\Unity-System-Design\\PCG\\Assets\\Scripts\\Generator.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Generator.cs",
               "ToolTip": "E:\\Unity-System-Design\\PCG\\Assets\\Scripts\\Generator.cs",
               "RelativeToolTip": "Assets\\Scripts\\Generator.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAACkAAAAxAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAEAAAAAJAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-18T10:50:58.294Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "Noise.cs",
               "DocumentMoniker": "E:\\Unity-System-Design\\PCG\\Assets\\Scripts\\Noise.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Noise.cs",

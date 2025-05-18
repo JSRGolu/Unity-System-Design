@@ -6,9 +6,9 @@ public class MapDisplay : MonoBehaviour
 {
     public Terrain terrainRender;
     public TerrainType[] regions;
-    public float blendStrength;
+    public float regionBlendStrength;
     [Range(0.1f, 100f)]
-    public float tiling = 10f;
+    public float layerTiling = 10f;
 
     public void SetHeightmap(float[,] noiseMap, float depth)
     {
@@ -42,7 +42,7 @@ public class MapDisplay : MonoBehaviour
                 return;
             }
             // Apply tiling to the layer
-            region.layer.tileSize = new Vector2(tiling, tiling);
+            region.layer.tileSize = new Vector2(layerTiling, layerTiling);
             terrainLayers.Add(region.layer);
         }
 
@@ -101,7 +101,7 @@ public class MapDisplay : MonoBehaviour
                         blendFactor = Mathf.Clamp01((currentHeight - lowerHeight) / heightDiff);
                         
                         // Apply blend strength
-                        float safeBlendStrength = Mathf.Max(blendStrength, 0.001f);
+                        float safeBlendStrength = Mathf.Max(regionBlendStrength, 0.001f);
                         blendFactor = Mathf.Pow(blendFactor, 1f / safeBlendStrength);
                     }
                 }

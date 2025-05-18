@@ -21,12 +21,16 @@ public class Generator : MonoBehaviour
     public bool useRandomSeed;
     public bool autoUpdate;
 
-    [Header("Terrain Texture")]
+    [Header("Water Settings")]
+    [Range(0, 1)]
+    public float waterLevel;
+    public GameObject waterPrefab;
     #endregion
 
     #region Private Variables
     private float[,] noiseMap;
     private System.Random pseudoRandom;
+    private GameObject waterInstance;
     #endregion
 
     public void GenerateMap()
@@ -41,6 +45,24 @@ public class Generator : MonoBehaviour
         MapDisplay display = GetComponent<MapDisplay>();
         display.SetHeightmap(noiseMap, mapDepth);
         display.SetTexture(noiseMap);
+
+        if (waterPrefab != null)
+        {
+            if (waterInstance != null)
+                DestroyImmediate(waterInstance);
+
+            Terrain terrain = display.terrainRender;
+            Vector3 terrainSize = terrain.terrainData.size;
+
+            // Position water at the center of the terrain's XZ plane and at water level height
+            Vector3 waterPosition = terrain.transform.position +
+                new Vector3(terrainSize.x / 2, waterLevel * mapDepth, terrainSize.z / 2);
+
+            waterInstance = Instantiate(waterPrefab, waterPosition, Quaternion.identity, terrain.transform);
+
+            // Scale the water to match terrain size (Plane is 10 units by default)
+            waterInstance.transform.localScale = new Vector3(terrainSize.x / 10, 1, terrainSize.z / 10);
+        }
     }
 
     private void StartRandomSeed()
