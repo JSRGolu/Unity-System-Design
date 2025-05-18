@@ -5,8 +5,7 @@ public class Generator : MonoBehaviour
 {
     #region Serialized Variables
     [Header("Map Dimensions")]
-    public int mapWidth;
-    public int mapHeight;
+    public int chunkDimension;
     public int mapDepth;
 
     [Header("Noise Settings")]
@@ -22,20 +21,13 @@ public class Generator : MonoBehaviour
     public bool useRandomSeed;
     public bool autoUpdate;
 
-    [Header("CheckPoints")]
-    public GameObject pointPrefab;
+    [Header("Terrain Texture")]
     #endregion
 
     #region Private Variables
     private float[,] noiseMap;
-    private int[,] forestMap;
     private System.Random pseudoRandom;
     #endregion
-
-    private void Start()
-    {
-        GenerateMap();
-    }
 
     public void GenerateMap()
     {
@@ -43,42 +35,12 @@ public class Generator : MonoBehaviour
         StartRandomSeed();
 
         // Generate the base noise map
-        noiseMap = Noise.GenerateNoiseMap(mapWidth, mapHeight, pseudoRandom.Next(), noiseScale, octaves, persistance, lacunarity, offset);
-
-        //Process Map
-        ForestGenerator forest = GetComponent<ForestGenerator>();
-        forestMap = forest.ProcessMap(noiseMap, pseudoRandom.Next());
+        noiseMap = Noise.GenerateNoiseMap(chunkDimension, pseudoRandom.Next(), noiseScale, octaves, persistance, lacunarity, offset);
 
         // Display the modified terrain
         MapDisplay display = GetComponent<MapDisplay>();
         display.SetHeightmap(noiseMap, mapDepth);
-        List<TreeInstance> trees = GenerateTreeInstances();
-        display.SetTrees(trees);
-    }
-
-    private List<TreeInstance> GenerateTreeInstances()
-    {
-        List<TreeInstance> trees = new List<TreeInstance>();
-        for (int x = 0; x < mapWidth; x++)
-        {
-            for (int y = 0; y < mapHeight; y++)
-            {
-                if (forestMap[x, y] == 1)
-                {
-                    TreeInstance tree = new TreeInstance
-                    {
-                        position = new Vector3((float)x / mapWidth, 0, (float)y / mapHeight),
-                        prototypeIndex = 0, // Use index 0 for the first tree prototype
-                        widthScale = 1,
-                        heightScale = 1,
-                        color = Color.white,
-                        lightmapColor = Color.white
-                    };
-                    trees.Add(tree);
-                }
-            }
-        }
-        return trees;
+        display.SetTexture(noiseMap);
     }
 
     private void StartRandomSeed()

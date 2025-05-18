@@ -307,98 +307,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &963194225
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 963194228}
-  - component: {fileID: 963194227}
-  - component: {fileID: 963194226}
-  m_Layer: 0
-  m_Name: Main Camera
-  m_TagString: MainCamera
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!81 &963194226
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 963194225}
-  m_Enabled: 1
---- !u!20 &963194227
-Camera:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 963194225}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_Iso: 200
-  m_ShutterSpeed: 0.005
-  m_Aperture: 16
-  m_FocusDistance: 10
-  m_FocalLength: 50
-  m_BladeCount: 5
-  m_Curvature: {x: 2, y: 11}
-  m_BarrelClipping: 0.25
-  m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 60
-  orthographic: 0
-  orthographic size: 5
-  m_Depth: -1
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!4 &963194228
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 963194225}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1569405355
 GameObject:
   m_ObjectHideFlags: 0
@@ -408,7 +316,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1569405358}
-  - component: {fileID: 1569405359}
   - component: {fileID: 1569405357}
   - component: {fileID: 1569405356}
   m_Layer: 0
@@ -431,6 +338,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   terrainRender: {fileID: 451440649}
+  regions:
+  - name: Grass
+    height: 0.174
+    layer: {fileID: 8574412962073106934, guid: 789f934575aa1ac4aa6281240c7f54a6, type: 2}
+  - name: Gravel
+    height: 0.458
+    layer: {fileID: 8574412962073106934, guid: ed7cae1bb5f4d5941a573a4e487b14c8, type: 2}
+  - name: Grass
+    height: 1
+    layer: {fileID: 8574412962073106934, guid: 55e26ec5997666d4485cba3274dca6dd, type: 2}
+  blendStrength: 1.5
+  tiling: 20
 --- !u!114 &1569405357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -443,18 +362,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 328082e2da74d3a428a0f7ba6ebd618d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mapWidth: 1024
-  mapHeight: 1024
-  mapDepth: 50
-  noiseScale: 300
+  chunkDimension: 256
+  mapDepth: 25
+  noiseScale: 51.4
   octaves: 5
-  persistance: 0.6
-  lacunarity: 1.9
+  persistance: 0.428
+  lacunarity: 1.5
   offset: {x: 1000, y: 1000}
-  seed: 607.5909
-  useRandomSeed: 1
-  autoUpdate: 0
-  pointPrefab: {fileID: 1445056329144331391, guid: 243df21dab354c447a2715973864f196, type: 3}
+  seed: lokesh
+  useRandomSeed: 0
+  autoUpdate: 1
 --- !u!4 &1569405358
 Transform:
   m_ObjectHideFlags: 0
@@ -470,29 +387,10 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1569405359
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1569405355}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7461e1bb4d7e90a4c836aed7891ad9be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  randomFillPercent: 55
-  numPatches: 25
-  patchRadius: 40
-  smoothening: 2
-  maxDeviation: 10
-  segments: 4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 963194228}
   - {fileID: 705507995}
   - {fileID: 1569405358}
   - {fileID: 451440650}
