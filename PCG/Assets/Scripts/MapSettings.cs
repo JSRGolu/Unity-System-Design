@@ -22,29 +22,50 @@ public class MapSettings : MonoBehaviour
 
     [Header("Generator Control")]
     public TMP_InputField seed;
-    public Toggle useRandomSeed;
 
     void Start()
     {
         setSliderValue();
     }
 
+    void Update()
+    {
+        getSliderValue();
+    }
+
     public void setSliderValue()
     {
-        mapDepth.value = generator.mapDepth;
-        noiseScale.value = generator.noiseScale;
-        octaves.value = generator.octaves;
-        persistance.value = generator.persistance;
-        lacunarity.value = generator.lacunarity;
-        offsetX.value = generator.offset.x;
-        offsetY.value = generator.offset.y;
-        waterLevel.value = generator.waterLevel;
-        seed.text = generator.seed;
-        useRandomSeed.isOn = generator.useRandomSeed;
+        mapDepth.value = Normalize(10, 0f, 50f);
+        noiseScale.value = Normalize(50, 0f, 500f);
+        octaves.value = Normalize(4, 1f, 10f);
+        persistance.value = .14f;
+        lacunarity.value = Normalize(4.2f, 1f, 10f);
+        offsetX.value = Normalize(1000f, 950f, 1050f);
+        offsetY.value = Normalize(1000f, 950f, 1050f);
+        waterLevel.value = .35f;
+        seed.text = "lokesh";
+    }
+
+    public float Normalize(float value, float lower, float higher)
+    {
+        return (value - lower) / (higher - lower);
+    }
+
+    public float Denormalize(float normalized, float lower, float higher)
+    {
+        return normalized * (higher - lower) + lower;
     }
 
     public void getSliderValue()
     {
-
+        generator.mapDepth = (int)Denormalize(mapDepth.value, 0f, 50f);
+        generator.noiseScale = Denormalize(noiseScale.value, 0f, 500f);
+        generator.octaves = (int)Denormalize(octaves.value, 1f, 10f);
+        generator.persistance = persistance.value;
+        generator.lacunarity = Denormalize(lacunarity.value, 1f, 10f);
+        generator.offset.x = Denormalize(offsetX.value, 950f, 1050f);
+        generator.offset.y = Denormalize(offsetY.value, 950f, 1050f);
+        generator.waterLevel = waterLevel.value;
+        generator.seed = seed.text;
     }
 }

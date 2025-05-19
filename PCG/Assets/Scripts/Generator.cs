@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Generator : MonoBehaviour
@@ -19,7 +18,7 @@ public class Generator : MonoBehaviour
     [Header("Genrator Control")]
     public string seed = "lokesh";
     public bool useRandomSeed = false;
-    public bool autoUpdate = true;
+    public bool autoUpdate = false;
 
     [Header("Water Settings")]
     [Range(0, 1)]
@@ -33,11 +32,13 @@ public class Generator : MonoBehaviour
     private GameObject waterInstance;
     #endregion
 
+    private void Update()
+    {
+        GenerateMap();
+    }
+
     public void GenerateMap()
     {
-        //MapSettings
-        MapSettingsData();
-
         // Start the random number generator
         StartRandomSeed();
 
@@ -79,10 +80,5 @@ public class Generator : MonoBehaviour
         }
 
         pseudoRandom = new System.Random(seed.GetHashCode());
-    }
-
-    private void MapSettingsData()
-    {
-        
     }
 }
