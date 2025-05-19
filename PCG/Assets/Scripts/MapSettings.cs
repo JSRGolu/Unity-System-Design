@@ -14,12 +14,12 @@ public class MapSettings : MonoBehaviour
     public float lacunarity;
     public Vector2 offset;
 
+    [Header("Water Settings")]
+    public float waterLevel;
+
     [Header("Generator Control")]
     public string seed;
     public bool useRandomSeed;
-
-    [Header("Water Settings")]
-    public float waterLevel;
 
     void Awake()
     {

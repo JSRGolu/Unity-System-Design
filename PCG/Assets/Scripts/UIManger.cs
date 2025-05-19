@@ -1,12 +1,41 @@
 using UnityEngine.UI;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class UIManager: MonoBehaviour
 {
+    [Header("Menus")]
+    public GameObject menuCanvas;
     public GameObject mainMenuPanel;
     public GameObject mapConfigPanel;
-    public Generator mapConfig;
+    public GameObject walkAround;
+
+    [Header("Main Menu Buttons")]
+    public Button config;
+    public Button start;
+    public Button exit;
+
+    [Header("Map Config Buttons")]
+    public Button play;
+
+    private void Start()
+    {
+        config.onClick.AddListener(OpenMapConfig);
+        start.onClick.AddListener(OpenWalkAround);
+        exit.onClick.AddListener(ExitGame);
+        play.onClick.AddListener(OpenWalkAround);
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.M) && !menuCanvas.activeSelf)
+        {
+            menuCanvas.SetActive(true);
+            mainMenuPanel.SetActive(true);
+            mapConfigPanel.SetActive(false);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+    }
 
     public void OpenMapConfig()
     {
@@ -14,17 +43,19 @@ public class UIManager: MonoBehaviour
         mapConfigPanel.SetActive(true);
     }
 
-    public void OpenWalkAroundScene()
+    public void OpenWalkAround()
     {
-        SceneManager.LoadScene("WalkAround");
+        menuCanvas.SetActive(false);
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     public void ExitGame()
     {
         #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false; // Stop play mode in editor
+            UnityEditor.EditorApplication.isPlaying = false;
         #else
-            Application.Quit(); // Quits the game in a build
+            Application.Quit();
         #endif
     }
 }
