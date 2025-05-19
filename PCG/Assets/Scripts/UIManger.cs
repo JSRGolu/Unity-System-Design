@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class UIManager: MonoBehaviour
 {
+    public GameObject player;
+
     [Header("Menus")]
     public GameObject menuCanvas;
     public GameObject mainMenuPanel;
@@ -50,6 +52,7 @@ public class UIManager: MonoBehaviour
     {
         menuCanvas.SetActive(false);
         CursorState(false);
+        player.transform.position = new Vector3(64f, 50f, 64f);
     }
 
     public void ExitGame()

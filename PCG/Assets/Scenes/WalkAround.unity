@@ -4326,6 +4326,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1080318016}
   m_CullTransparentMesh: 1
+--- !u!1 &1082947696 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2578628674361492009, guid: 39d66f6c2d6dde14c8f177d6d524670f, type: 3}
+  m_PrefabInstance: {fileID: 1099234934434203153}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1166947552
 GameObject:
   m_ObjectHideFlags: 0
@@ -7146,7 +7151,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8904445643263538511, guid: 39d66f6c2d6dde14c8f177d6d524670f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 50
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 8904445643263538511, guid: 39d66f6c2d6dde14c8f177d6d524670f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7339,6 +7344,10 @@ PrefabInstance:
       propertyPath: config
       value: 
       objectReference: {fileID: 1270882652}
+    - target: {fileID: 3194229818078164603, guid: 4fdb8b7872628e344840db9c769876f6, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1082947696}
     - target: {fileID: 3194229818078164603, guid: 4fdb8b7872628e344840db9c769876f6, type: 3}
       propertyPath: menuCanvas
       value: 
