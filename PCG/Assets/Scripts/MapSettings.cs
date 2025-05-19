@@ -1,36 +1,50 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MapSettings : MonoBehaviour
 {
-    public static MapSettings Instance;
+    public Generator generator;
 
     [Header("Map Dimensions")]
-    public int mapDepth;
+    public Slider mapDepth;
 
     [Header("Noise Settings")]
-    public float noiseScale;
-    public int octaves;
-    public float persistance;
-    public float lacunarity;
-    public Vector2 offset;
+    public Slider noiseScale;
+    public Slider octaves;
+    public Slider persistance;
+    public Slider lacunarity;
+    public Slider offsetX;
+    public Slider offsetY;
 
     [Header("Water Settings")]
-    public float waterLevel;
+    public Slider waterLevel;
 
     [Header("Generator Control")]
-    public string seed;
-    public bool useRandomSeed;
+    public TMP_InputField seed;
+    public Toggle useRandomSeed;
 
-    void Awake()
+    void Start()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(this.gameObject);
-        }
-        else
-        {
-            Instance = this;
-            DontDestroyOnLoad(this.gameObject);
-        }
+        setSliderValue();
+    }
+
+    public void setSliderValue()
+    {
+        mapDepth.value = generator.mapDepth;
+        noiseScale.value = generator.noiseScale;
+        octaves.value = generator.octaves;
+        persistance.value = generator.persistance;
+        lacunarity.value = generator.lacunarity;
+        offsetX.value = generator.offset.x;
+        offsetY.value = generator.offset.y;
+        waterLevel.value = generator.waterLevel;
+        seed.text = generator.seed;
+        useRandomSeed.isOn = generator.useRandomSeed;
+    }
+
+    public void getSliderValue()
+    {
+
     }
 }

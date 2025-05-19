@@ -5,25 +5,25 @@ public class Generator : MonoBehaviour
 {
     #region Serialized Variables
     [Header("Map Dimensions")]
-    public int chunkDimension;
-    public int mapDepth;
+    public int chunkDimension = 128;
+    public int mapDepth = 10;
 
     [Header("Noise Settings")]
-    public float noiseScale;
-    public int octaves;
+    public float noiseScale = 50;
+    public int octaves = 4;
     [Range(0, 1)]
-    public float persistance;
-    public float lacunarity;
-    public Vector2 offset;
+    public float persistance = .14f;
+    public float lacunarity = 4.2f;
+    public Vector2 offset = new Vector2(1000f, 1000f);
 
     [Header("Genrator Control")]
-    public string seed;
-    public bool useRandomSeed;
-    public bool autoUpdate;
+    public string seed = "lokesh";
+    public bool useRandomSeed = false;
+    public bool autoUpdate = true;
 
     [Header("Water Settings")]
     [Range(0, 1)]
-    public float waterLevel;
+    public float waterLevel = .35f;
     public GameObject waterPrefab;
     #endregion
 
@@ -35,6 +35,9 @@ public class Generator : MonoBehaviour
 
     public void GenerateMap()
     {
+        //MapSettings
+        MapSettingsData();
+
         // Start the random number generator
         StartRandomSeed();
 
@@ -78,4 +81,8 @@ public class Generator : MonoBehaviour
         pseudoRandom = new System.Random(seed.GetHashCode());
     }
 
+    private void MapSettingsData()
+    {
+        
+    }
 }

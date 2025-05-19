@@ -19,6 +19,7 @@ public class UIManager: MonoBehaviour
 
     private void Start()
     {
+        menuCanvas.SetActive(false);
         config.onClick.AddListener(OpenMapConfig);
         start.onClick.AddListener(OpenWalkAround);
         exit.onClick.AddListener(ExitGame);
@@ -28,13 +29,15 @@ public class UIManager: MonoBehaviour
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.M) && !menuCanvas.activeSelf)
-        {
-            menuCanvas.SetActive(true);
-            mainMenuPanel.SetActive(true);
-            mapConfigPanel.SetActive(false);
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
+            OpenMainMenu();
+    }
+
+    private void OpenMainMenu()
+    {
+        CursorState(true);
+        menuCanvas.SetActive(true);
+        mainMenuPanel.SetActive(true);
+        mapConfigPanel.SetActive(false);
     }
 
     public void OpenMapConfig()
@@ -46,8 +49,7 @@ public class UIManager: MonoBehaviour
     public void OpenWalkAround()
     {
         menuCanvas.SetActive(false);
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        CursorState(false);
     }
 
     public void ExitGame()
@@ -57,5 +59,19 @@ public class UIManager: MonoBehaviour
         #else
             Application.Quit();
         #endif
+    }
+
+    private void CursorState(bool state)
+    {
+        if (state)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = state;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = state;
+        }
     }
 }
