@@ -61,7 +61,7 @@ public class Generator : MonoBehaviour
             // Position water at the center of the terrain's XZ plane and at water level height
             Vector3 waterPosition = terrain.transform.position + new Vector3(terrainSize.x / 2, waterLevel * mapDepth, terrainSize.z / 2);
 
-            waterInstance = Instantiate(waterPrefab, waterPosition, Quaternion.identity);
+            waterInstance = Instantiate(waterPrefab, waterPosition, Quaternion.identity, terrain.transform);
 
             // Scale the water to match terrain size (Plane is 10 units by default)
             waterInstance.transform.localScale = new Vector3(terrainSize.x / 10, 1, terrainSize.z / 10);
